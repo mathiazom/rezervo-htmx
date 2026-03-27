@@ -1,0 +1,36 @@
+{{define "login.html"}}
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/icons/icon.svg">
+    <title>Logg inn — Rezervo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-950 text-white flex items-center justify-center px-4">
+    <div class="text-center space-y-8 max-w-sm w-full">
+        <div class="space-y-2">
+            <div class="flex justify-center mb-6">
+                <img src="/static/icons/icon.svg" alt="" class="w-16 h-16 rounded-2xl">
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight">Rezervo</h1>
+            <p class="text-gray-400 text-sm">Dine timer, samlet på ett sted</p>
+        </div>
+        <a href="/auth/start"
+           class="block w-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold px-6 py-4 rounded-xl transition-colors text-center text-lg">
+            Logg inn
+        </a>
+    </div>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js');
+        }
+    </script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,47 @@
+{{define "bookings.html"}}
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/icons/icon.svg">
+    <title>Mine timer — Rezervo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+    <style>
+        .htmx-indicator { opacity: 0; transition: opacity 200ms; }
+        .htmx-request .htmx-indicator { opacity: 1; }
+        .htmx-request.htmx-indicator { opacity: 1; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-950 text-white">
+
+    <header class="sticky top-0 z-10 bg-gray-950/90 backdrop-blur border-b border-gray-800/50 safe-area-top">
+        <div class="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
+            <h1 class="font-semibold text-lg">Mine timer</h1>
+            <form action="/logout" method="post">
+                <button type="submit"
+                        class="text-sm text-gray-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-gray-800 active:bg-gray-700">
+                    Logg ut
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 py-6 pb-safe"
+          style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom))">
+        {{template "bookings_list" .}}
+    </main>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js');
+        }
+    </script>
+</body>
+</html>
+{{end}}
